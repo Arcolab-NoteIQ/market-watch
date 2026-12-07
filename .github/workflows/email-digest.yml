@@ -10,6 +10,10 @@ on:
         description: "Mark these items as sent (leave off for a test)"
         type: boolean
         default: false
+      send_to:
+        description: "Optional: send only to these addresses (comma-separated), e.g. to resend to a few people"
+        type: string
+        default: ""
       to_list:
         description: "Send to the full mailing list (leave off to send the test only to the sending Gmail inbox)"
         type: boolean
@@ -37,6 +41,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          SEND_TO: ${{ inputs.send_to }}
           TEST_ONLY_TO_SENDER: ${{ github.event_name == 'workflow_dispatch' && !inputs.to_list }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL || 'https://arcolab-noteiq.github.io/market-watch/' }}
           UPDATE_STATE: ${{ github.event_name == 'schedule' || inputs.record }}

@@ -52,6 +52,6 @@ Repository secrets (Settings, then Secrets and variables, then Actions):
 | --- | --- |
 | `GMAIL_USER` | The sending Gmail address |
 | `GMAIL_APP_PASSWORD` | A Gmail app password for that account (needs 2-Step Verification on the account) |
-| `MAIL_TO` | Recipients, comma-separated. They are sent as Bcc, so recipients don't see each other. |
+| `MAIL_TO` | Recipients, comma-separated. Each person gets their own copy, so recipients don't see each other. |
 
-To test, open **Actions, then Weekly newsletter, then Run workflow**. Leave "Mark these items as sent" unticked so the test doesn't affect the next scheduled email. A manual run goes only to the sending Gmail inbox, marked [TEST], unless you tick "Send to the full mailing list".
+To test, open **Actions, then Weekly newsletter, then Run workflow**. Leave "Mark these items as sent" unticked so the test doesn't affect the next scheduled email. A manual run goes only to the sending Gmail inbox, marked [TEST], unless you tick "Send to the full mailing list". To resend to a few people, put their addresses in "send only to these addresses".

@@ -16,6 +16,7 @@ Environment variables:
   UPDATE_STATE        "true" to record what was sent (scheduled runs), "false" for tests
   DRY_RUN             "true" to write the email to email/preview.html instead of sending
   TEST_ONLY_TO_SENDER "true" to send only to GMAIL_USER (manual test runs)
+  SEND_TO             optional comma-separated addresses that replace MAIL_TO for one manual run
 """
 import html
 import json
@@ -366,25 +367,49 @@ def text_line(kind, r):
     return f"{r.get('doc_type')}: {r.get('company')}, {r.get('location')} ({fmt(r.get('event_date'))}). {r.get('synopsis') or 'Not publicly disclosed.'}"
 
 
+def mask(addr):
+    name, _, dom = addr.partition("@")
+    return (name[:2] + "***@" + dom) if dom else "***"
+
+
 def send(subject, html_body, text_body):
     user, pw = env("GMAIL_USER"), env("GMAIL_APP_PASSWORD").replace(" ", "")
-    to = [x.strip() for x in env("MAIL_TO").replace(";", ",").split(",") if x.strip()]
-    if env("TEST_ONLY_TO_SENDER").lower() == "true":
+    raw = env("SEND_TO") or env("MAIL_TO")
+    to = [x.strip() for x in raw.replace(";", ",").replace("\n", ",").split(",") if x.strip()]
+    if env("TEST_ONLY_TO_SENDER").lower() == "true" and not env("SEND_TO"):
         to = [user]  # manual test: only the sending inbox gets it
         subject = "[TEST] " + subject
     if not (user and pw and to):
         sys.exit("Missing GMAIL_USER, GMAIL_APP_PASSWORD or MAIL_TO secret.")
-    msg = EmailMessage()
-    msg["Subject"] = subject
-    msg["From"] = formataddr(("Pivot Path Market Watch", user))
-    msg["To"] = formataddr(("Market Watch subscribers", user))  # recipients go in Bcc so they don't see each other
-    msg["Bcc"] = ", ".join(to)
-    msg.set_content(text_body)
-    msg.add_alternative(html_body, subtype="html")
+    bad = [x for x in to if "@" not in x or " " in x]
+    if bad:
+        sys.exit(f"These recipient entries don't look like email addresses: {', '.join(mask(x) for x in bad)}")
+
+    # One message per recipient, addressed to them, so company mail filters don't treat it as bulk Bcc mail.
+    failed = []
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as s:
         s.login(user, pw)
-        s.send_message(msg)
-    print(f"Sent '{subject}' to {len(to)} recipient(s).")
+        for rcpt in to:
+            msg = EmailMessage()
+            msg["Subject"] = subject
+            msg["From"] = formataddr(("Pivot Path Market Watch", user))
+            msg["To"] = rcpt
+            msg["Reply-To"] = user
+            msg.set_content(text_body)
+            msg.add_alternative(html_body, subtype="html")
+            try:
+                refused = s.send_message(msg)
+                if refused:
+                    failed.append(rcpt)
+                    print(f"Refused by Gmail: {mask(rcpt)} {refused}")
+                else:
+                    print(f"Accepted by Gmail: {mask(rcpt)}")
+            except smtplib.SMTPException as ex:
+                failed.append(rcpt)
+                print(f"Failed: {mask(rcpt)} ({ex})")
+    print(f"Sent '{subject}' to {len(to) - len(failed)} of {len(to)} recipient(s).")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
