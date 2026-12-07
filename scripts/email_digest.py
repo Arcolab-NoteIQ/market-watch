@@ -15,6 +15,7 @@ Environment variables:
   DASHBOARD_URL       link to the team dashboard
   UPDATE_STATE        "true" to record what was sent (scheduled runs), "false" for tests
   DRY_RUN             "true" to write the email to email/preview.html instead of sending
+  TEST_ONLY_TO_SENDER "true" to send only to GMAIL_USER (manual test runs)
 """
 import html
 import json
@@ -368,6 +369,9 @@ def text_line(kind, r):
 def send(subject, html_body, text_body):
     user, pw = env("GMAIL_USER"), env("GMAIL_APP_PASSWORD").replace(" ", "")
     to = [x.strip() for x in env("MAIL_TO").replace(";", ",").split(",") if x.strip()]
+    if env("TEST_ONLY_TO_SENDER").lower() == "true":
+        to = [user]  # manual test: only the sending inbox gets it
+        subject = "[TEST] " + subject
     if not (user and pw and to):
         sys.exit("Missing GMAIL_USER, GMAIL_APP_PASSWORD or MAIL_TO secret.")
     msg = EmailMessage()
