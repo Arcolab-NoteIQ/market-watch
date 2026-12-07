@@ -37,9 +37,14 @@ Each run commits fresh `data/*.json` files to `main`, and GitHub Pages republish
 - The repo is public, so the data files can be seen by anyone who finds them. Search engines are asked not to index the page.
 - To suggest a website for the daily checks, contact the marketing team.
 
-## Email digest (Monday and Thursday)
+## Weekly newsletter (Monday)
 
-`.github/workflows/email-digest.yml` runs `scripts/email_digest.py` at 8:30 am IST every Monday and Thursday. It emails everything new since the previous digest (high-signal items first, then product, service and AI news, new 483s and warning letters with Indian sites first, and competitor moves). If nothing is new, it sends a short note with last week's highlights instead. What has been sent is tracked in `email/state.json`.
+`.github/workflows/email-digest.yml` runs `scripts/email_digest.py` at 8:30 am IST every Monday, after the full data refresh. The newsletter has two parts:
+
+1. **Top 5 new this week:** the five most important items that are new since the last newsletter, ranked high-signal news first, then competitor moves, FDA actions at Indian sites, and other news.
+2. **All recent updates:** everything else from the last 30 days, in Products, Services, Pharma AI and regulation, Competitor moves, and FDA 483s and warning letters (Indian sites first). Items that are new this week carry a NEW tag.
+
+If nothing is new, Part 1 says so and Part 2 still gives the 30-day roundup. What has been sent is tracked in `email/state.json`.
 
 Repository secrets (Settings, then Secrets and variables, then Actions):
 
@@ -49,4 +54,4 @@ Repository secrets (Settings, then Secrets and variables, then Actions):
 | `GMAIL_APP_PASSWORD` | A Gmail app password for that account (needs 2-Step Verification on the account) |
 | `MAIL_TO` | Recipients, comma-separated. They are sent as Bcc, so recipients don't see each other. |
 
-To test, open **Actions, then Email digest, then Run workflow**. Leave "Mark these items as sent" unticked so the test doesn't affect the next scheduled email.
+To test, open **Actions, then Weekly newsletter, then Run workflow**. Leave "Mark these items as sent" unticked so the test doesn't affect the next scheduled email.
