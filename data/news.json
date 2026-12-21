@@ -1,6 +1,18 @@
 [
  {
   "id": "n01",
+  "date": "2026-12-18",
+  "area": "Pharma AI",
+  "type": "Deal",
+  "company": "Edison Scientific / Eli Lilly",
+  "headline": "Edison Scientific and Eli Lilly start a multiyear collaboration to build AI agents for drug discovery, including molecule identification agents and custom benchmarks",
+  "why_it_matters": "Big pharma keeps moving agentic AI into regulated R&D workflows, which raises demand for validated, auditable AI. Useful proof point for Pivot Path when pitching governed AI in NoteIQ, AnomIQ and InvestigationIQ.",
+  "source": "MobiHealthNews",
+  "url": "https://mobihealthnews.com/news/edison-scientific-eli-lilly-partner-develop-ai-agents-drug-discovery",
+  "signal": "Low"
+ },
+ {
+  "id": "n02",
   "date": "2026-12-10",
   "area": "Regulatory",
   "type": "Enforcement",
@@ -12,7 +24,7 @@
   "signal": "High"
  },
  {
-  "id": "n02",
+  "id": "n03",
   "date": "2026-12-10",
   "area": "Pharma AI",
   "type": "Deal",
@@ -24,7 +36,7 @@
   "signal": "Low"
  },
  {
-  "id": "n03",
+  "id": "n04",
   "date": "2026-12-07",
   "area": "Pharma AI",
   "type": "Funding",
@@ -36,7 +48,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n04",
+  "id": "n05",
   "date": "2026-12-07",
   "area": "Pharmacovigilance",
   "type": "Regulation",
@@ -48,7 +60,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n05",
+  "id": "n06",
   "date": "2026-12-04",
   "area": "Pharma AI",
   "type": "Industry trend",
@@ -60,7 +72,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n06",
+  "id": "n07",
   "date": "2026-12-03",
   "area": "NoteIQ",
   "type": "Competitor move",
@@ -72,7 +84,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n07",
+  "id": "n08",
   "date": "2026-12-03",
   "area": "Clinical Operations",
   "type": "Competitor move",
@@ -84,7 +96,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n08",
+  "id": "n09",
   "date": "2026-12-03",
   "area": "Regulatory",
   "type": "Regulation",
@@ -96,7 +108,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n09",
+  "id": "n10",
   "date": "2026-12-02",
   "area": "Digital Transformation",
   "type": "Competitor move",
@@ -108,7 +120,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n10",
+  "id": "n11",
   "date": "2026-12-01",
   "area": "Regulatory",
   "type": "Enforcement",
@@ -120,7 +132,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n11",
+  "id": "n12",
   "date": "2026-12-01",
   "area": "InvestigationIQ",
   "type": "Enforcement",
@@ -132,7 +144,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n12",
+  "id": "n13",
   "date": "2026-12-01",
   "area": "NoteIQ",
   "type": "Competitor move",
@@ -144,7 +156,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n13",
+  "id": "n14",
   "date": "2026-11-30",
   "area": "NoteIQ",
   "type": "Competitor move",
@@ -156,7 +168,7 @@
   "signal": "High"
  },
  {
-  "id": "n14",
+  "id": "n15",
   "date": "2026-11-25",
   "area": "Pharmacovigilance",
   "type": "Competitor move",
@@ -168,7 +180,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n15",
+  "id": "n16",
   "date": "2026-11-25",
   "area": "Pharma AI",
   "type": "Regulation",
@@ -180,7 +192,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n16",
+  "id": "n17",
   "date": "2026-11-24",
   "area": "Pharma AI",
   "type": "Funding",
@@ -192,7 +204,7 @@
   "signal": "High"
  },
  {
-  "id": "n17",
+  "id": "n18",
   "date": "2026-11-24",
   "area": "InvestigationIQ",
   "type": "Enforcement",
@@ -204,7 +216,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n18",
+  "id": "n19",
   "date": "2026-11-23",
   "area": "Clinical Operations",
   "type": "Deal",
@@ -216,7 +228,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n19",
+  "id": "n20",
   "date": "2026-11-23",
   "area": "Regulatory",
   "type": "Enforcement",
@@ -228,7 +240,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n20",
+  "id": "n21",
   "date": "2026-11-23",
   "area": "Regulatory",
   "type": "Enforcement",
@@ -240,7 +252,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n21",
+  "id": "n22",
   "date": "2026-11-22",
   "area": "CSV",
   "type": "Deal",
@@ -252,7 +264,7 @@
   "signal": "High"
  },
  {
-  "id": "n22",
+  "id": "n23",
   "date": "2026-11-19",
   "area": "Regulatory",
   "type": "Regulation",
@@ -264,7 +276,7 @@
   "signal": "High"
  },
  {
-  "id": "n23",
+  "id": "n24",
   "date": "2026-11-18",
   "area": "Regulatory",
   "type": "Enforcement",
@@ -276,7 +288,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n24",
+  "id": "n25",
   "date": "2026-11-18",
   "area": "Regulatory",
   "type": "Regulation",
@@ -288,7 +300,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n25",
+  "id": "n26",
   "date": "2026-11-18",
   "area": "Pivot-MES",
   "type": "Competitor move",
@@ -300,7 +312,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n26",
+  "id": "n27",
   "date": "2026-11-16",
   "area": "CSV",
   "type": "Regulation",
@@ -312,7 +324,7 @@
   "signal": "High"
  },
  {
-  "id": "n27",
+  "id": "n28",
   "date": "2026-11-13",
   "area": "NovaVigil",
   "type": "Competitor move",
@@ -324,7 +336,7 @@
   "signal": "High"
  },
  {
-  "id": "n28",
+  "id": "n29",
   "date": "2026-11-12",
   "area": "Data Management",
   "type": "Competitor move",
@@ -336,7 +348,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n29",
+  "id": "n30",
   "date": "2026-11-11",
   "area": "Pivot-MES",
   "type": "Competitor move",
@@ -348,7 +360,7 @@
   "signal": "High"
  },
  {
-  "id": "n30",
+  "id": "n31",
   "date": "2026-11-11",
   "area": "InvestigationIQ",
   "type": "Competitor move",
@@ -360,7 +372,7 @@
   "signal": "High"
  },
  {
-  "id": "n31",
+  "id": "n32",
   "date": "2026-11-06",
   "area": "Regulatory",
   "type": "Regulation",
@@ -372,7 +384,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n32",
+  "id": "n33",
   "date": "2026-11-04",
   "area": "Regulatory",
   "type": "Regulation",
@@ -384,7 +396,7 @@
   "signal": "High"
  },
  {
-  "id": "n33",
+  "id": "n34",
   "date": "2026-11-03",
   "area": "NoteIQ",
   "type": "Competitor move",
@@ -396,7 +408,7 @@
   "signal": "Medium"
  },
  {
-  "id": "n34",
+  "id": "n35",
   "date": "2026-10-28",
   "area": "NovaVigil",
   "type": "Deal",
@@ -408,7 +420,7 @@
   "signal": "High"
  },
  {
-  "id": "n35",
+  "id": "n36",
   "date": "2026-10-27",
   "area": "Pivot-MES",
   "type": "Competitor move",
@@ -417,18 +429,6 @@
   "why_it_matters": "An analyst Leader badge, with embedded AI for investigations and complaints cited, strengthens TrackWise in quality and investigation shortlists against InvestigationIQ and in connected MES plus QMS pitches. It falls outside the 2 to 4 week window, but it is newer than the current row.",
   "source": "Honeywell",
   "url": "https://www.honeywell.com/us/en/insights/articles/honeywell-technologies-named-a-leader-in-2026-quality-management-system-technology-value-matrix",
-  "signal": "Medium"
- },
- {
-  "id": "n36",
-  "date": "2026-10-21",
-  "area": "Pivot-MES",
-  "type": "Competitor move",
-  "company": "Honeywell",
-  "headline": "Honeywell makes TrackWise Digital's AI Processing Agent commercially available",
-  "why_it_matters": "Honeywell is adding agentic AI across its quality and manufacturing stack, raising the bar for AI features in MES and QMS deals.",
-  "source": "Honeywell",
-  "url": "https://www.honeywell.com/us/en/news/press-releases/2026/10/honeywell-technologies-introduces-agentic-ai-functionality-for-life-sciences-manufacturers",
   "signal": "Medium"
  },
  {
