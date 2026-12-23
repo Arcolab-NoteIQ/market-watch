@@ -562,5 +562,17 @@
   "source": "Business Wire",
   "url": "https://www.businesswire.com/news/home/20260414433266/en/",
   "signal": "High"
+ },
+ {
+  "id": "n48",
+  "date": "2026-12-18",
+  "area": "Regulatory",
+  "type": "Enforcement",
+  "company": "Panacea Biotec",
+  "headline": "Panacea Biotec Baddi formulation plant gets 7 Form 483 observations after a 7 to 18 Dec inspection; company calls them procedural with no data integrity findings",
+  "why_it_matters": "Another Indian formulation site with a multi-observation 483 at year end. A timely opening for AnomIQ and InvestigationIQ outreach to Indian manufacturers preparing 483 responses and CAPAs.",
+  "source": "Sahi",
+  "url": "https://www.sahi.com/news/panacea-biotec-baddi-facility-receives-7-usfda-observations-post-inspection",
+  "signal": "Medium"
  }
 ]
